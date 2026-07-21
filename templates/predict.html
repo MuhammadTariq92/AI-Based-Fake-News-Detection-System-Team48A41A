@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<!--
+==========================================================
+News Prediction Page
+
+This page allows users to enter news text, perform fake/real
+news prediction, and display prediction results with
+confidence score and explainable output.
+==========================================================
+-->
+
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI-Based Fake News Detection System</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+    <div class="logo">
+        <span class="logo-text">AI Fake News Detector</span>
+    </div>
+
+        <div class="nav-links">
+
+            <a href="/predict" class="active">
+                News Detector
+            </a>
+
+            <a href="/dashboard">
+                Model Dashboard
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+
+        <!-- Project Title -->
+
+        <div class="page-title">
+
+            <h1>AI-Based Fake News Detection System</h1>
+
+            <p>
+                  Analyze English and Urdu news articles using
+                <strong>Natural Language Processing (NLP)</strong> and
+                <strong>Machine Learning</strong> to classify them as
+                 <strong>Fake</strong> or <strong>Real</strong> with
+                 <strong>confidence scores</strong> and
+                <strong>explainable results</strong>.
+            </p>
+
+        </div>
+
+
+        <!-- News Detection Card -->
+
+        <div class="card">
+
+            <h2>News Input</h2>
+
+            <p class="description">
+
+                Enter or paste news statement in English or Urdu. 
+                Urdu input is automatically translated into English before preprocessing 
+                and prediction.
+
+            </p>
+
+
+            <!-- Prediction Form -->
+
+            <form id="predictionForm" action="/predict" method="POST">
+
+                <textarea
+                    name="text"
+                    rows="10"
+                    placeholder="Paste or type your news text here..."
+                    required>{{ original_text }}</textarea>
+
+
+                <button type="submit" class="predict-btn" id="predictBtn">
+
+                    Analyze News
+
+                </button>
+
+            </form>
+
+
+            <!-- Error Message -->
+
+            {% if error_message %}
+
+            <div class="error-box">
+
+                {{ error_message }}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Prediction Results Section -->
+    
+        {% if prediction %}
+
+        <div class="card">
+
+            <h2>Prediction Result</h2>
+
+    <div class="result-grid">
+
+        <div class="result-card">
+            <h3>Prediction</h3>
+            {% if prediction == "REAL" %}
+
+        <div class="prediction-box real">
+            ✅ REAL
+        </div>
+
+    {% else %}
+
+        <div class="prediction-box fake">
+            ❌ FAKE
+        </div>
+
+    {% endif %}
+        </div>
+
+        <div class="result-card">
+            <h3>Confidence</h3>
+            <h2>{{ confidence }}%</h2>
+
+            <div class="progress-bar">
+                <div class="progress-fill" data-width="{{ confidence }}"></div>
+            </div>
+        </div>
+
+    </div>
+
+
+        <!-- Original Input -->
+
+        <div class="card section-spacing">
+
+            <h2>Original Input Text</h2>
+
+            <div class="text-box">
+
+                {{ original_text }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Processed Text -->
+
+        <div class="card">
+
+            <h2>Processed Text</h2>
+
+            <p class="description">
+
+                This is the text after preprocessing
+                (translation, lowercase conversion,
+                punctuation removal and stopword removal).
+
+            </p>
+
+            <div class="text-box">
+
+                {{ processed_text }}
+
+            </div>
+
+        </div>
+
+
+    <!-- Suspicious Keywords -->
+    {% if prediction == "FAKE" and detected_keywords %}
+
+    <div class="card">
+
+        <h2>Suspicious Keywords Detected</h2>
+
+        <p class="description">
+            The following suspicious keywords were detected in the submitted text.
+        </p>
+
+        <div class="text-box">
+            {{ detected_keywords | join(", ") }}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+        
+        <!-- Explainability Section -->
+        
+
+        <div class="card">
+
+            <h2>Prediction Explanation</h2>
+
+            <p class="description">
+
+                The following explanation describes how the machine learning model reached its prediction.
+
+            </p>
+
+    <div class="explanation-list">
+
+    {% for item in explanation %}
+
+        <div class="explanation-item">
+            👉 {{ item }}
+        </div>
+
+    {% endfor %}
+
+</div>
+
+        {% endif %}
+
+</div>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+
+                Developed using Machine Learning and
+                Natural Language Processing (NLP) with
+                TF-IDF Feature Extraction,
+                Logistic Regression and
+                Flask.
+
+        </p>
+        
+
+    </footer>
+
+
+<script>
+window.onload = function() {
+    document.querySelectorAll(".progress-fill").forEach(el => {
+
+        let value = el.getAttribute("data-width") || 0;
+
+        // Start the progress bar from 0 before animating
+        el.style.width = "0%";
+
+        // Trigger the progress bar animation after a short delay
+        setTimeout(() => {
+            el.style.width = value + "%";
+        }, 200);
+
+    });
+};
+</script>
+
+<script>
+
+// Handle prediction form submission
+document.getElementById("predictionForm").addEventListener("submit", function () {
+
+    const btn = document.getElementById("predictBtn");
+
+    // Display loading state while prediction is being processed
+    btn.disabled = true;
+
+    btn.style.opacity = "0.7";
+
+    btn.style.cursor = "not-allowed";
+
+    btn.innerHTML = `
+        <span class="loading-spinner"></span>
+        Analyzing...
+    `;
+
+});
+</script>
+
+</body>
+
+</html>

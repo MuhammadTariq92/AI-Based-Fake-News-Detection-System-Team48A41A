@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<!--
+==========================================================
+Model Dashboard Page
+
+This page displays the machine learning model information,
+dataset statistics, evaluation metrics and performance
+visualizations for the AI-Based Fake News Detection System.
+==========================================================
+-->
+
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Model Dashboard | AI Fake News Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+    <div class="logo">
+        <span class="logo-text">AI Fake News Detector</span>
+    </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+
+                News Detector
+
+            </a>
+
+            <a href="/dashboard" class="active">
+
+                Model Dashboard
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+
+        <!-- Page Title -->
+
+        <div class="page-title">
+
+            <h1>Model Dashboard</h1>
+
+            <p>
+
+                This dashboard presents the machine learning model information, dataset statistics, 
+                evaluation metrics and performance visualizations of the 
+                AI-Based Fake News Detection System.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- Model Information Cards -->
+
+        <div class="dashboard-grid">
+
+
+            <div class="dashboard-card">
+
+                <h3>Dataset Size</h3>
+
+                <h2>{{ model_info.dataset_size }}</h2>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <h3>Algorithm</h3>
+
+                <h2>{{ model_info.algorithm }}</h2>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <h3>Feature Extraction</h3>
+
+                <h2>{{ model_info.feature_extraction }}</h2>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <h3>Language Support</h3>
+
+                <h2>{{ model_info.language_support }}</h2>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <h3>Accuracy</h3>
+
+                <h2>{{ model_info.accuracy }}</h2>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <h3>Precision</h3>
+
+                <h2>{{ model_info.precision }}</h2>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <h3>Recall</h3>
+
+                <h2>{{ model_info.recall }}</h2>
+
+            </div>
+
+
+
+            <div class="dashboard-card">
+
+                <h3>F1 Score</h3>
+
+                <h2>{{ model_info.f1_score }}</h2>
+
+            </div>
+
+        </div>
+
+        <!-- System Workflow -->
+
+    <div class="chart-card">
+
+        <h2>System Workflow</h2>
+
+        <p class="description">
+
+            The following workflow illustrates how the system processes user input through preprocessing, 
+            feature extraction, machine learning prediction and result generation.
+
+        </p>
+       
+        <!-- Workflow Diagram -->
+        <img
+            src="{{ url_for('static', filename=workflow_chart) }}"
+            alt="AI Workflow"
+            class="chart-image">
+
+    </div>
+
+
+
+
+
+        <!-- Confusion Matrix -->
+
+        <div class="chart-card">
+
+            <h2>Confusion Matrix</h2>
+
+            <p class="description">
+
+                The confusion matrix compares the predicted labels with the actual labels, 
+                showing the number of correctly and incorrectly classified Fake and Real news articles.
+
+            </p>
+
+            <!-- Confusion Matrix Image -->
+            <img
+                src="{{ url_for('static', filename=confusion_matrix) }}"
+                alt="Confusion Matrix"
+                class="chart-image">
+
+        </div>
+
+
+
+        <!-- Class Distribution -->
+
+        <div class="chart-card">
+
+            <h2>Class Distribution</h2>
+
+            <p class="description">
+
+                This chart shows the number of Fake and Real news
+                samples available in the dataset used for training.
+
+            </p>
+
+            <!-- Class Distribution Chart -->
+            <img
+                src="{{ url_for('static', filename=class_distribution) }}"
+                alt="Class Distribution"
+                class="chart-image">
+
+        </div>
+
+
+
+        <!-- Performance Metrics -->
+
+        <div class="chart-card">
+
+            <h2>Performance Metrics</h2>
+
+            <p class="description">
+
+                This chart presents the overall Accuracy, Precision, Recall and F1-Score 
+                achieved by the trained Logistic Regression model.
+
+            </p>
+ 
+            <!-- Performance Metrics Chart -->
+            <img
+                src="{{ url_for('static', filename=performance_chart) }}"
+                alt="Performance Metrics"
+                class="chart-image">
+
+        </div>        
