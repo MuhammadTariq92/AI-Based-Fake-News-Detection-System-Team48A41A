@@ -9,7 +9,7 @@ The system accepts news text in both English and Urdu. Urdu input is automatical
 The application uses TF-IDF (Term Frequency–Inverse Document Frequency) for feature extraction and a Logistic Regression classifier to analyze textual patterns and predict whether a news article is Fake or Real. It also provides prediction confidence scores and explainable results through suspicious keyword detection.
 
 ---
-
+N
 ## Features
 
 - Fake News Detection
